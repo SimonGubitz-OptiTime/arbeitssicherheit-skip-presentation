@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Sicher Portal Präsentations Skipper",
+  "version": "1.0",
+  "description": "Automatisches Überspringen der Präsentation auf sicher-portal.de",
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Skip Slide"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.sicher-portal.de/unterweisungen/praesentation"],
+      "js": ["skip-presentation.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
